@@ -1,0 +1,96 @@
+use "@/json"
+
+struct Note from DTO:
+    id i32
+    title String
+    body String
+
+    fn json() Json:
+        node Json = Json::object()
+        node.put("id", Json::num(self.id as i64))
+        node.put("title", Json::text(self.title))
+        node.put("body", Json::text(self.body))
+        return node
+
+    fn writeJson(out &String):
+        node Json
+        out.join("{\"id\":")
+        node.writeInt(out, self.id as i64)
+        out.join(",\"title\":")
+        node.writeText(out, &self.title)
+        out.join(",\"body\":")
+        node.writeText(out, &self.body)
+        out.push('}')
+
+    pub fn fromJson(doc Json) Note:
+        return {
+            id: doc.numAt("id"),
+            title: doc.textAt("title"),
+            body: doc.textAt("body")
+        }
+
+    pub fn fromRow(row Strings) Note:
+        return {
+            id: row[0].to<i32>(),
+            title: row[1],
+            body: row[2]
+        }
+
+    pub fn all() Promise<Array<Note>>:
+        return store.table("notes").order("id").readAll<Note>()
+
+    pub fn find(id i32) Promise<Note>:
+        return store.table("notes").readOne<Note>($"{id}", "unknown note\n")
+
+    pub fn add(title String, body String) Promise<Note>:
+        id i32 = match store.table("notes").insertId("title", title, "body", body):
+                 case fail(e):
+                     return Promise::fail(e)
+                 case pending():
+                     return Promise::pending()
+                 case ok(got):
+                     got
+        return Promise::ok({id: id, title: title, body: body})
+
+operator = (left &Note, right &Note):
+    left.id = right.id
+    left.title = right.title
+    left.body = right.body
+
+fn setup(path String) Status:
+    store = Orm::new(Driver::SQLITE)
+    match store.connect(path):
+        case fail(e):
+            return Status::fail(e)
+        case pending():
+            return Status::fail("db pending\n")
+
+    table Table = Table::named("notes")
+        .col("id", Col::serial().primary())
+        .col("title", Col::text().need())
+        .col("body", Col::text().need())
+    match store.add(&table):
+        case fail(e):
+            return Status::fail(e)
+        case pending():
+            return Status::fail("orm pending\n")
+
+    match store.migrate():
+        case fail(e):
+            return Status::fail(e)
+        case pending():
+            return Status::fail("migrate pending\n")
+
+    if store.table("notes").count() > 0:
+        return Status::ok()
+
+    i i32 = 1
+    while i <= 50:
+        match Note::add($"Note {i}", $"Body {i}"):
+            case fail(e):
+                return Status::fail(e)
+            case pending():
+                return Status::fail("seed pending\n")
+            case ok(_):
+        i += 1
+    return Status::ok()

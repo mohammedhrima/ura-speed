@@ -1,0 +1,83 @@
+{
+  "rps": {
+    "Ura": {
+      "GET /api/health  \u00b7  1 client": 8999.666666666666,
+      "GET /api/notes  \u00b7  1 client": 2902.3333333333335,
+      "GET /api/notes/1  \u00b7  1 client": 8377.666666666666,
+      "POST /api/notes  \u00b7  1 client": 6750.333333333333,
+      "GET /api/health  \u00b7  16 clients": 13487.0,
+      "GET /api/notes  \u00b7  16 clients": 11765.666666666666,
+      "GET /api/notes/1  \u00b7  16 clients": 13776.0,
+      "POST /api/notes  \u00b7  16 clients": 10223.666666666666
+    },
+    "FastAPI": {
+      "GET /api/health  \u00b7  1 client": 1477.0,
+      "GET /api/notes  \u00b7  1 client": 1042.3333333333333,
+      "GET /api/notes/1  \u00b7  1 client": 1276.6666666666667,
+      "POST /api/notes  \u00b7  1 client": 932.0,
+      "GET /api/health  \u00b7  16 clients": 1495.6666666666667,
+      "GET /api/notes  \u00b7  16 clients": 628.3333333333334,
+      "GET /api/notes/1  \u00b7  16 clients": 1303.3333333333333,
+      "POST /api/notes  \u00b7  16 clients": 874.3333333333334
+    },
+    "Express": {
+      "GET /api/health  \u00b7  1 client": 7998.333333333333,
+      "GET /api/notes  \u00b7  1 client": 6394.666666666667,
+      "GET /api/notes/1  \u00b7  1 client": 7677.0,
+      "POST /api/notes  \u00b7  1 client": 5308.0,
+      "GET /api/health  \u00b7  16 clients": 11944.333333333334,
+      "GET /api/notes  \u00b7  16 clients": 10143.333333333334,
+      "GET /api/notes/1  \u00b7  16 clients": 11998.666666666666,
+      "POST /api/notes  \u00b7  16 clients": 8400.0
+    },
+    "NestJS": {
+      "GET /api/health  \u00b7  1 client": 5601.333333333333,
+      "GET /api/notes  \u00b7  1 client": 3567.0,
+      "GET /api/notes/1  \u00b7  1 client": 5265.333333333333,
+      "POST /api/notes  \u00b7  1 client": 2756.3333333333335,
+      "GET /api/health  \u00b7  16 clients": 9935.666666666666,
+      "GET /api/notes  \u00b7  16 clients": 5167.333333333333,
+      "GET /api/notes/1  \u00b7  16 clients": 8849.666666666666,
+      "POST /api/notes  \u00b7  16 clients": 4366.666666666667
+    },
+    "Spring": {
+      "GET /api/health  \u00b7  1 client": 1996.6666666666667,
+      "GET /api/notes  \u00b7  1 client": 1389.6666666666667,
+      "GET /api/notes/1  \u00b7  1 client": 2145.6666666666665,
+      "POST /api/notes  \u00b7  1 client": 2122.3333333333335,
+      "GET /api/health  \u00b7  16 clients": 4926.0,
+      "GET /api/notes  \u00b7  16 clients": 3672.6666666666665,
+      "GET /api/notes/1  \u00b7  16 clients": 5310.333333333333,
+      "POST /api/notes  \u00b7  16 clients": 4098.0
+    },
+    "Go": {
+      "GET /api/health  \u00b7  1 client": 12124.333333333334,
+      "GET /api/notes  \u00b7  1 client": 8353.333333333334,
+      "GET /api/notes/1  \u00b7  1 client": 12517.666666666666,
+      "POST /api/notes  \u00b7  1 client": 9105.333333333334,
+      "GET /api/health  \u00b7  16 clients": 13574.666666666666,
+      "GET /api/notes  \u00b7  16 clients": 12730.666666666666,
+      "GET /api/notes/1  \u00b7  16 clients": 14474.333333333334,
+      "POST /api/notes  \u00b7  16 clients": 8796.0
+    },
+    "Rust": {
+      "GET /api/health  \u00b7  1 client": 13445.0,
+      "GET /api/notes  \u00b7  1 client": 11418.666666666666,
+      "GET /api/notes/1  \u00b7  1 client": 14330.0,
+      "POST /api/notes  \u00b7  1 client": 9935.333333333334,
+      "GET /api/health  \u00b7  16 clients": 16328.0,
+      "GET /api/notes  \u00b7  16 clients": 15572.333333333334,
+      "GET /api/notes/1  \u00b7  16 clients": 16326.666666666666,
+      "POST /api/notes  \u00b7  16 clients": 9851.333333333334
+    }
+  },
+  "fail": {
+    "Ura": 0,
+    "FastAPI": 0,
+    "Express": 0,
+    "NestJS": 0,
+    "Spring": 0,
+    "Go": 0,
+    "Rust": 0
+  }
+}

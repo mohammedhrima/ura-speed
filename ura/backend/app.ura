@@ -1,0 +1,89 @@
+use "@/core"
+use "@/http"
+use "@/json"
+use "@/orm"
+
+use "../database"
+
+PORT i32 = 8080
+DBPATH String = "database/notes.db"
+
+match setup(DBPATH):
+    case fail(e):
+        io::err(e.chars())
+        return 1
+
+fn health(req &Request) Response:
+    n i32 = store.table("notes").count()
+    node Json = Json::object()
+    node.put("status", Json::text("ok"))
+    node.put("notes", Json::num(n as i64))
+    return Response::ok().json(node)
+
+fn listNotes(req &Request) Response:
+    rows Array<Note> = match Note::all():
+                       case fail(e):
+                           fail JsonReply = JsonReply::fail(e.trim())
+                           return Response::internalError().reply(&fail)
+                       case pending():
+                           fail JsonReply = JsonReply::fail("pending")
+                           return Response::internalError().reply(&fail)
+                       case ok(got):
+                           got
+    return Response::ok().json(listText<Note>(rows))
+
+fn getNote(req &Request) Response:
+    id i32 = req.param("id").to<i32>()
+    row Note = match Note::find(id):
+               case fail(e):
+                   fail JsonReply = JsonReply::fail(e.trim())
+                   return Response::notFound().reply(&fail)
+               case pending():
+                   fail JsonReply = JsonReply::fail("pending")
+                   return Response::internalError().reply(&fail)
+               case ok(got):
+                   got
+    return Response::ok().json(row.json())
+
+fn createNote(req &Request) Response:
+    keys Array<String>
+    keys.push("title")
+    keys.push("body")
+    doc Json = match req.need(keys):
+               case fail(_):
+                   return Response::invalid(keys)
+               case pending():
+                   fail JsonReply = JsonReply::fail("pending")
+                   return Response::internalError().reply(&fail)
+               case ok(got):
+                   got
+    body Note = Note::fromJson(doc)
+    row Note = match Note::add(body.title, body.body):
+               case fail(e):
+                   fail JsonReply = JsonReply::fail(e.trim())
+                   return Response::badRequest().reply(&fail)
+               case pending():
+                   fail JsonReply = JsonReply::fail("pending")
+                   return Response::internalError().reply(&fail)
+               case ok(got):
+                   got
+    return Response::created().json(row.json())
+
+app Http
+app.hush()
+app.get("/api/health", health)
+app.get("/api/notes", listNotes)
+app.get("/api/notes/:id", getNote)
+app.post("/api/notes", createNote)
+app.docGet<Note>("/api/notes/:id")
+app.docList<Note>("/api/notes")
+app.docPost<Note>("/api/notes")
+
+match app.listen(PORT):
+    case fail(e):
+        io::err(e.chars())
+        store.close()
+        return 1
+
+store.close()
+return 0

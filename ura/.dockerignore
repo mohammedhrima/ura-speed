@@ -1,0 +1,6 @@
+@
+database/*.db
+database/*.db-*
+server.log
+*.ura
+backend
