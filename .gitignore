@@ -24,3 +24,5 @@ rust/notes.db
 *.ucg
 *.ast
 fastapi/.venv/
+
+.cursor/
