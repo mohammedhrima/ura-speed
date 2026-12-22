@@ -79,5 +79,23 @@
     "Spring": 0,
     "Go": 0,
     "Rust": 0
+  },
+  "startup_ms": {
+    "Ura": 52.0,
+    "FastAPI": 412.0,
+    "Express": 106.3,
+    "Go": 51.7,
+    "NestJS": 307.4,
+    "Rust": 51.7,
+    "Spring": 4013.9
+  },
+  "memory_mb": {
+    "Ura": 8.4,
+    "FastAPI": 68.1,
+    "Express": 76.9,
+    "Go": 12.1,
+    "NestJS": 129.4,
+    "Rust": 4.4,
+    "Spring": 317.7
   }
 }

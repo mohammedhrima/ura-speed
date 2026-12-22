@@ -1,6 +1,6 @@
 use "@/json"
 
-struct Note from DTO:
+struct Note from Orm::DTO:
     id i32
     title String
     body String
@@ -44,12 +44,9 @@ struct Note from DTO:
 
     pub fn add(title String, body String) Promise<Note>:
         id i32 = match store.table("notes").insertId("title", title, "body", body):
-                 case fail(e):
-                     return Promise::fail(e)
-                 case pending():
-                     return Promise::pending()
-                 case ok(got):
-                     got
+                 case fail(e):   return Promise::fail(e)
+                 case pending(): return Promise::pending()
+                 case ok(got):   got
         return Promise::ok({id: id, title: title, body: body})
 
 operator = (left &Note, right &Note):
@@ -58,17 +55,17 @@ operator = (left &Note, right &Note):
     left.body = right.body
 
 fn setup(path String) Status:
-    store = Orm::new(Driver::SQLITE)
+    store = Orm::new(Db::Driver::SQLITE)
     match store.connect(path):
         case fail(e):
             return Status::fail(e)
         case pending():
             return Status::fail("db pending\n")
 
-    table Table = Table::named("notes")
-        .col("id", Col::serial().primary())
-        .col("title", Col::text().need())
-        .col("body", Col::text().need())
+    table Orm::Table = Orm::Table::named("notes")
+        .col("id", Orm::Col::serial().primary())
+        .col("title", Orm::Col::text().need())
+        .col("body", Orm::Col::text().need())
     match store.add(&table):
         case fail(e):
             return Status::fail(e)

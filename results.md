@@ -41,3 +41,13 @@ Ura compared with each stack (`x` is how many times faster, `%` is the change):
 | POST /api/notes | 11.7x (+1069%) | 1.2x (+22%) | 2.3x (+134%) | 2.5x (+149%) | 1.2x (+16%) | 1.0x (+4%) |
 
 Failed requests: Ura 0, FastAPI 0, Express 0, NestJS 0, Spring 0, Go 0, Rust 0.
+
+## Cold start + memory (host)
+
+One process at a time on port 8080. Lower is better.
+
+| Metric | Ura | FastAPI | Express | NestJS | Spring | Go | Rust |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Cold start (ms) | 52 | 412 | 106 | 307 | 4,014 | 52 | 52 |
+| Memory (MB) | 8.4 | 68.1 | 76.9 | 129.4 | 317.7 | 12.1 | 4.4 |
+

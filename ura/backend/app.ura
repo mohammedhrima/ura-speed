@@ -13,61 +13,56 @@ match setup(DBPATH):
         io::err(e.chars())
         return 1
 
-fn health(req &Request) Response:
+fn health(req &Http::Request) Http::Response:
     n i32 = store.table("notes").count()
     node Json = Json::object()
     node.put("status", Json::text("ok"))
     node.put("notes", Json::num(n as i64))
-    return Response::ok().json(node)
+    return Http::Response::ok().json(node)
 
-fn listNotes(req &Request) Response:
+fn listNotes(req &Http::Request) Http::Response:
     rows Array<Note> = match Note::all():
                        case fail(e):
-                           fail JsonReply = JsonReply::fail(e.trim())
-                           return Response::internalError().reply(&fail)
+                           fail Http::JsonReply = Http::JsonReply::fail(e.trim())
+                           return Http::Response::internalError().reply(&fail)
                        case pending():
-                           fail JsonReply = JsonReply::fail("pending")
-                           return Response::internalError().reply(&fail)
-                       case ok(got):
-                           got
-    return Response::ok().json(listText<Note>(rows))
+                           fail Http::JsonReply = Http::JsonReply::fail("pending")
+                           return Http::Response::internalError().reply(&fail)
+                       case ok(got): got
+    return Http::Response::ok().json(listText<Note>(rows))
 
-fn getNote(req &Request) Response:
+fn getNote(req &Http::Request) Http::Response:
     id i32 = req.param("id").to<i32>()
     row Note = match Note::find(id):
                case fail(e):
-                   fail JsonReply = JsonReply::fail(e.trim())
-                   return Response::notFound().reply(&fail)
+                   fail Http::JsonReply = Http::JsonReply::fail(e.trim())
+                   return Http::Response::notFound().reply(&fail)
                case pending():
-                   fail JsonReply = JsonReply::fail("pending")
-                   return Response::internalError().reply(&fail)
-               case ok(got):
-                   got
-    return Response::ok().json(row.json())
+                   fail Http::JsonReply = Http::JsonReply::fail("pending")
+                   return Http::Response::internalError().reply(&fail)
+               case ok(got): got
+    return Http::Response::ok().json(row.json())
 
-fn createNote(req &Request) Response:
+fn createNote(req &Http::Request) Http::Response:
     keys Array<String>
     keys.push("title")
     keys.push("body")
     doc Json = match req.need(keys):
-               case fail(_):
-                   return Response::invalid(keys)
+               case fail(_): return Http::Response::invalid(keys)
                case pending():
-                   fail JsonReply = JsonReply::fail("pending")
-                   return Response::internalError().reply(&fail)
-               case ok(got):
-                   got
+                   fail Http::JsonReply = Http::JsonReply::fail("pending")
+                   return Http::Response::internalError().reply(&fail)
+               case ok(got): got
     body Note = Note::fromJson(doc)
     row Note = match Note::add(body.title, body.body):
                case fail(e):
-                   fail JsonReply = JsonReply::fail(e.trim())
-                   return Response::badRequest().reply(&fail)
+                   fail Http::JsonReply = Http::JsonReply::fail(e.trim())
+                   return Http::Response::badRequest().reply(&fail)
                case pending():
-                   fail JsonReply = JsonReply::fail("pending")
-                   return Response::internalError().reply(&fail)
-               case ok(got):
-                   got
-    return Response::created().json(row.json())
+                   fail Http::JsonReply = Http::JsonReply::fail("pending")
+                   return Http::Response::internalError().reply(&fail)
+               case ok(got): got
+    return Http::Response::created().json(row.json())
 
 app Http
 app.hush()
