@@ -4,7 +4,7 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends python3 make g++ \
     && rm -rf /var/lib/apt/lists/*
 COPY package.json tsconfig.json ./
-RUN npm install
+RUN npm install --legacy-peer-deps
 COPY src ./src
 RUN npm run build
 EXPOSE 8080
