@@ -1,7 +1,7 @@
-dep cstd 0.0.1 https://github.com/uranest/cstd 0bf6b2e
-dep core 0.0.1 https://github.com/uranest/core eebaef8
-dep http 0.0.1 https://github.com/uranest/http b314bc3
-dep sqlite 0.0.1 https://github.com/uranest/sqlite 82345ff
-dep db 0.0.1 https://github.com/uranest/db 2466fcf
-dep json 0.0.1 https://github.com/uranest/json 921d539
-dep orm 0.0.1 https://github.com/uranest/orm 57cb6da
+dep cstd 0.0.1 https://github.com/uranest/cstd a2f23b9
+dep core 0.0.1 https://github.com/uranest/core eb34b01
+dep http 0.0.1 https://github.com/uranest/http a0844c6
+dep sqlite 0.0.1 https://github.com/uranest/sqlite 32163e3
+dep db 0.0.1 https://github.com/uranest/db ad6e17d
+dep json 0.0.1 https://github.com/uranest/json 99a2f8f
+dep orm 0.0.1 https://github.com/uranest/orm 9b9bc4f
