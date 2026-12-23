@@ -26,3 +26,5 @@ rust/notes.db
 fastapi/.venv/
 
 .cursor/
+@/
+check
