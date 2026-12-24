@@ -83,8 +83,31 @@ FastAPI on `18081`, Ura on `18082`.
 
 Keep `results.json`, this README, and `projects/apps/website/src/services/bench.ts` aligned after a new run.
 
-## Ura
+## Built with
 
-- Compiler: [uranest/ura](https://github.com/uranest/ura)
-- Site: [uranest.github.io/website](https://uranest.github.io/website)
-- Repos: [github.com/uranest](https://github.com/uranest)
+| Tool | Used for |
+|---|---|
+| [Ura](https://github.com/uranest/ura) | the compiler |
+| [cstd](https://github.com/uranest/cstd) | C standard library bindings |
+| [core](https://github.com/uranest/core) | Ura standard library: Array, String, io, Map, Set, Pool |
+| [http](https://github.com/uranest/http) | HTTP/1.1 server with Express-style routing |
+| [sqlite](https://github.com/uranest/sqlite) | SQLite bindings |
+| [db](https://github.com/uranest/db) | database facade over SQLite |
+| [json](https://github.com/uranest/json) | JSON parse, build and encode |
+| [orm](https://github.com/uranest/orm) | table models: schema, migrations and rows |
+| [SQLite](https://github.com/sqlite/sqlite) | the database file |
+
+The other six stacks, each serving the same notes app:
+
+| Stack | Built with |
+|---|---|
+| FastAPI | [FastAPI](https://github.com/fastapi/fastapi), [Uvicorn](https://github.com/encode/uvicorn), [SQLAlchemy](https://github.com/sqlalchemy/sqlalchemy), [Pydantic](https://github.com/pydantic/pydantic) |
+| Express | [Express](https://github.com/expressjs/express), [better-sqlite3](https://github.com/WiseLibs/better-sqlite3) |
+| NestJS | [NestJS](https://github.com/nestjs/nest), [TypeORM](https://github.com/typeorm/typeorm), [better-sqlite3](https://github.com/WiseLibs/better-sqlite3) |
+| Spring | [Spring Boot](https://github.com/spring-projects/spring-boot), [sqlite-jdbc](https://github.com/xerial/sqlite-jdbc), [Hibernate](https://github.com/hibernate/hibernate-orm) |
+| Go | [Go](https://github.com/golang/go) `net/http`, [go-sqlite3](https://github.com/mattn/go-sqlite3) |
+| Rust | [axum](https://github.com/tokio-rs/axum), [Tokio](https://github.com/tokio-rs/tokio), [rusqlite](https://github.com/rusqlite/rusqlite), [serde](https://github.com/serde-rs/serde) |
+
+Every stack runs in [Docker](https://github.com/moby/moby) for the throughput runs.
+
+More about Ura: [uranest.github.io/website](https://uranest.github.io/website)

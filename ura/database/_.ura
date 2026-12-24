@@ -56,7 +56,7 @@ operator = (left &Note, right &Note):
 
 fn setup(path String) Status:
     store = Orm::new(Db::Driver::SQLITE)
-    match store.connect(path):
+    match store.open(path):
         case fail(e):
             return Status::fail(e)
         case pending():
